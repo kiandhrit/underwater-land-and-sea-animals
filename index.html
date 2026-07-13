@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocean, Land & Sea Adventure</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(#87CEEB,#1E90FF);
+    text-align:center;
+    color:white;
+    margin:0;
+}
+.container{
+    max-width:700px;
+    margin:auto;
+    padding:20px;
+}
+.card{
+    background:rgba(0,0,0,0.3);
+    border-radius:15px;
+    padding:20px;
+    margin-top:20px;
+}
+button{
+    padding:12px 20px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+#result{
+    font-size:24px;
+    margin-top:20px;
+}
+.score{
+    font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🌍 Ocean, Land & Sea Adventure 🐠🦁🦭</h1>
+
+<div class="score">
+Score: <span id="score">0</span>
+</div>
+
+<div class="card">
+<h2 id="animal">Press Start!</h2>
+
+<button onclick="answer('land')">🦁 Land</button>
+<button onclick="answer('sea')">🐟 Sea</button>
+<button onclick="answer('both')">🦭 Both</button>
+
+<div id="result"></div>
+
+<br><br>
+<button onclick="nextAnimal()">Start / Next Animal</button>
+</div>
+</div>
+
+<script>
+const animals = [
+{name:"Lion",type:"land"},
+{name:"Tiger",type:"land"},
+{name:"Elephant",type:"land"},
+{name:"Camel",type:"land"},
+{name:"Horse",type:"land"},
+{name:"Shark",type:"sea"},
+{name:"Dolphin",type:"sea"},
+{name:"Octopus",type:"sea"},
+{name:"Whale",type:"sea"},
+{name:"Jellyfish",type:"sea"},
+{name:"Seal",type:"both"},
+{name:"Penguin",type:"both"},
+{name:"Frog",type:"both"},
+{name:"Crocodile",type:"both"},
+{name:"Turtle",type:"both"}
+];
+
+let current;
+let score=0;
+
+function nextAnimal(){
+    current = animals[Math.floor(Math.random()*animals.length)];
+    document.getElementById("animal").innerHTML="Where does a <b>"+current.name+"</b> live?";
+    document.getElementById("result").innerHTML="";
+}
+
+function answer(choice){
+    if(!current) return;
+
+    if(choice===current.type){
+        score++;
+        document.getElementById("result").innerHTML="✅ Correct!";
+    }else{
+        document.getElementById("result").innerHTML=
+        "❌ Wrong! "+current.name+" belongs to: "+current.type.toUpperCase();
+    }
+
+    document.getElementById("score").innerHTML=score;
+}
+</script>
+
+</body>
+</html>
